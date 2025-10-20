@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Masterclass - Imersão Dev</title>
+    <meta name="description" content="Imersão Dev -  Explore a fascinante história da evolução do desenvolvimento de software, das primeiras linhas de código às inovações modernas aqui.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f9fa;
+            color: #343a40;
+        }
+        .timeline-item {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .timeline-item.active .timeline-dot {
+            transform: scale(1.5);
+            background-color: #007bff;
+        }
+        .timeline-item.active .timeline-date {
+            font-weight: 700;
+            color: #007bff;
+        }
+        .timeline-line {
+            width: calc(100% - 4rem);
+            left: 2rem;
+        }
+        .tab.active {
+            border-bottom: 2px solid #007bff;
+            color: #007bff;
+            font-weight: 600;
+        }
+        .card {
+            background-color: white;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 400px;
+            max-height: 50vh;
+        }
+    </style>
+</head>
+<body class="antialiased">
+    <div class="container mx-auto p-4 md:p-8">
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-bold text-gray-800">A Evolução do Desenvolvimento de Software</h1>
+            <p class="mt-4 text-lg text-gray-600">Uma jornada interativa desde os primórdios até o futuro impulsionado por IA.</p>
+        </header>
+
+        <main>
+            <section id="timeline-section" class="mb-16">
+                <h2 class="text-2xl font-bold text-center mb-8 text-gray-700">Navegue pelas Eras</h2>
+                <div class="relative w-full">
+                    <div class="absolute top-1/2 -translate-y-1/2 h-1 bg-gray-300 timeline-line"></div>
+                    <div id="timeline-container" class="flex justify-between items-start relative">
+                    </div>
+                </div>
+            </section>
+            
+            <section id="content-display" class="min-h-[400px] card p-6 md:p-8 mb-16">
+            </section>
+
+            <section id="ai-revolution" class="mb-16 card p-6 md:p-8">
+                <h2 class="text-3xl font-bold text-gray-800 mb-4">A Revolução da IA e o Gemini</h2>
+                <p class="text-gray-600 mb-4">A chegada de modelos de linguagem grandes (LLMs), como o Gemini, representa um dos maiores saltos na história do desenvolvimento. Essas ferramentas não são apenas assistentes, mas parceiros colaborativos que estão redefinindo a produtividade e a criatividade dos desenvolvedores.</p>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div class="bg-blue-50 p-4 rounded-lg">
+                        <h3 class="font-semibold text-blue-800">Criação e Prototipagem Acelerada</h3>
+                        <p class="text-sm text-blue-700">O Gemini pode gerar blocos de código, componentes de UI e até mesmo aplicações inteiras a partir de descrições em linguagem natural, permitindo que desenvolvedores criem protótipos e validem ideias em uma fração do tempo.</p>
+                    </div>
+                    <div class="bg-green-50 p-4 rounded-lg">
+                        <h3 class="font-semibold text-green-800">Automação de Testes</h3>
+                        <p class="text-sm text-green-700">A criação de testes unitários, de integração e end-to-end é uma tarefa crucial, mas muitas vezes demorada. O Gemini automatiza a geração de casos de teste, garantindo maior cobertura e qualidade do código com menos esforço manual.</p>
+                    </div>
+                    <div class="bg-yellow-50 p-4 rounded-lg">
+                        <h3 class="font-semibold text-yellow-800">Depuração e Otimização Inteligente</h3>
+                        <p class="text-sm text-yellow-700">Ao analisar trechos de código, o Gemini pode identificar bugs, sugerir correções, explicar erros complexos e propor otimizações de performance, agindo como um revisor de código experiente disponível 24/7.</p>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="language-chart-section" class="mb-16 card p-6 md:p-8">
+                 <h2 class="text-3xl font-bold text-gray-800 mb-4 text-center">Popularidade das Linguagens (Ilustrativo)</h2>
+                 <p class="text-gray-600 text-center mb-6">Este gráfico ilustra a ascensão e queda de popularidade de algumas linguagens chave ao longo das décadas.</p>
+                 <div class="chart-container">
+                    <canvas id="languagesChart"></canvas>
+                </div>
+            </section>
+
+            <section id="future-section" class="card p-6 md:p-8">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6">O Futuro do Desenvolvimento</h2>
+                 <p class="text-gray-600 mb-6">A velocidade da mudança está apenas aumentando. A inteligência artificial, a computação quântica e novas arquiteturas de software moldarão as próximas décadas. Estar preparado significa abraçar a aprendizagem contínua e focar em habilidades fundamentais que transcendem tecnologias específicas.</p>
+                <div class="border-b border-gray-200 mb-6">
+                    <nav id="future-tabs" class="-mb-px flex space-x-6" aria-label="Tabs">
+                        <button data-tab="5" class="tab active whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm">Próximos 5 anos</button>
+                        <button data-tab="10" class="tab whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm">Próximos 10 anos</button>
+                        <button data-tab="20" class="tab whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm">Próximos 20 anos</button>
+                    </nav>
+                </div>
+                <div id="future-content">
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const data = {
+                eras: [
+                    { id: '1940', name: '1940-50s', title: 'O Amanhecer da Computação', description: 'A era dos computadores gigantes que ocupavam salas inteiras. A programação era feita em baixo nível, diretamente com o hardware, usando cartões perfurados. Um processo lento, complexo e acessível a poucos pioneiros.', personalities: ['Alan Turing', 'Grace Hopper', 'Ada Lovelace'], technologies: ['Código de Máquina', 'Assembly', 'FORTRAN', 'COBOL'] },
+                    { id: '1960', name: '1960-70s', title: 'A Ascensão das Linguagens de Alto Nível', description: 'Surgem as primeiras linguagens que abstraem a complexidade do hardware, como C e Pascal. A programação estruturada ganha força, trazendo mais organização e legibilidade ao código. É a era da fundação dos sistemas operacionais modernos como o UNIX.', personalities: ['Dennis Ritchie', 'Ken Thompson', 'Niklaus Wirth'], technologies: ['C', 'Pascal', 'BASIC', 'Sistemas Operacionais', 'Metodologia Cascata'] },
+                    { id: '1980', name: '1980s', title: 'A Revolução do Computador Pessoal', description: 'Os computadores chegam aos lares e escritórios. A Interface Gráfica do Usuário (GUI) populariza a computação. A Programação Orientada a Objetos (OOP) com C++ e Smalltalk se torna um paradigma dominante para gerenciar a complexidade crescente do software.', personalities: ['Bjarne Stroustrup', 'Steve Jobs', 'Bill Gates'], technologies: ['C++', 'Objective-C', 'OOP', 'Interfaces Gráficas (GUI)'] },
+                    { id: '1990', name: '1990s', title: 'A Era da Internet', description: 'A World Wide Web conecta o mundo. Novas linguagens como Java ("write once, run anywhere"), Python (foco em simplicidade) e JavaScript (para interatividade nos navegadores) explodem em popularidade. O movimento de código aberto ganha força com o Linux.', personalities: ['Tim Berners-Lee', 'James Gosling', 'Guido van Rossum', 'Linus Torvalds'], technologies: ['HTML', 'CSS', 'JavaScript', 'Java', 'Python', 'PHP', 'Open Source'] },
+                    { id: '2000', name: '2000-10s', title: 'Web 2.0 e a Explosão Mobile', description: 'A web se torna mais dinâmica e social. Frameworks como Ruby on Rails e Django aceleram o desenvolvimento. A metodologia Ágil substitui o modelo Cascata. Com o iPhone, o desenvolvimento mobile se torna um mercado gigantesco. O DevOps surge para unir desenvolvimento e operações.', personalities: ['David Heinemeier Hansson', 'Brendan Eich'], technologies: ['Ruby on Rails', 'Django', 'AngularJS', 'React', 'Node.js', 'Swift', 'Kotlin', 'Agile', 'DevOps'] },
+                    { id: '2020', name: 'Hoje', title: 'A Era da IA e da Nuvem Nativa', description: 'A computação em nuvem é o padrão. Arquiteturas de microsserviços e contêineres (Docker, Kubernetes) dominam. A Inteligência Artificial e os LLMs, como o Gemini, transformam-se em ferramentas essenciais para os desenvolvedores, automatizando tarefas e aumentando a produtividade de forma sem precedentes.', personalities: ['Jeff Dean', 'Geoffrey Hinton', 'Yann LeCun'], technologies: ['Cloud (AWS, Azure, GCP)', 'Docker', 'Kubernetes', 'Serverless', 'Rust', 'Go', 'TypeScript', 'IA/LLMs (Gemini)'] },
+                ],
+                future: {
+                    '5': {
+                        title: 'Integração Profunda de IA e Low-Code',
+                        market: 'O mercado continuará aquecido, mas a exigência por especialização aumentará. Ferramentas de desenvolvimento assistidas por IA (AI-driven development) serão o padrão. Plataformas Low-Code/No-Code se tornarão mais poderosas, automatizando tarefas de desenvolvimento mais comuns.',
+                        languages: 'Python (para IA), JavaScript/TypeScript (para web), Rust (para performance e segurança) e Go (para infraestrutura) continuarão sendo escolhas seguras e muito demandadas.',
+                        prepare: 'Domine os fundamentos de uma ou duas linguagens-chave. Aprenda a usar ferramentas de IA como o Gemini para otimizar seu fluxo de trabalho. Desenvolva habilidades em áreas específicas como cibersegurança, engenharia de dados ou cloud computing.'
+                    },
+                    '10': {
+                        title: 'IA como Parceiro de Desenvolvimento',
+                        market: 'A demanda por desenvolvedores que sabem "descrever o problema" para a IA será maior do que por aqueles que apenas "escrevem o código". O papel evoluirá para um arquiteto de soluções e supervisor de sistemas de IA. A hiperautomação será comum em todo o ciclo de vida do software.',
+                        languages: 'Linguagens que facilitam a interação com sistemas de IA e que são eficientes em hardware especializado podem ganhar destaque. O foco será menos na sintaxe da linguagem e mais na lógica de negócio e na arquitetura do sistema.',
+                        prepare: 'Desenvolva um pensamento sistêmico e abstrato. Aprenda sobre arquitetura de software, design de sistemas complexos e os princípios éticos da IA. A capacidade de comunicar requisitos de forma clara para uma IA será uma habilidade valiosa.'
+                    },
+                    '20': {
+                        title: 'Desenvolvimento Autônomo e Supervisão Humana',
+                        market: 'Sistemas de IA poderão desenvolver, testar e implantar software de forma autônoma com base em objetivos de alto nível definidos por humanos. O "desenvolvedor" de hoje poderá ser o "estrategista de produto" ou "curador de IA" de amanhã, focando na visão, na ética e na validação final.',
+                        languages: 'As linguagens de programação como conhecemos podem se tornar um detalhe de implementação gerenciado pela IA. A interação pode ocorrer através de linguagens naturais ou de especificação formal muito mais abstratas.',
+                        prepare: 'Cultive a criatividade, o pensamento crítico e a resolução de problemas em um nível estratégico. A capacidade humana de entender o contexto, a empatia com o usuário e a tomada de decisões complexas será o grande diferencial. O aprendizado será constante e adaptativo.'
+                    }
+                }
+            };
+            const timelineContainer = document.getElementById('timeline-container');
+            const contentDisplay = document.getElementById('content-display');
+            const futureTabsContainer = document.getElementById('future-tabs');
+            const futureContent = document.getElementById('future-content');
+
+            function renderTimeline() {
+                data.eras.forEach(era => {
+                    const item = document.createElement('div');
+                    item.className = 'timeline-item flex-1 flex flex-col items-center text-center relative px-2';
+                    item.dataset.id = era.id;
+                    item.innerHTML = `
+                        <div class="timeline-dot w-4 h-4 bg-gray-400 rounded-full z-10 transition-all duration-300"></div>
+                        <p class="timeline-date text-sm md:text-base mt-2 text-gray-600">${era.name}</p>
+                    `;
+                    timelineContainer.appendChild(item);
+                });
+            }
+
+            function updateContent(eraId) {
+                const era = data.eras.find(e => e.id === eraId);
+                if (!era) return;
+
+                document.querySelectorAll('.timeline-item').forEach(item => {
+                    item.classList.toggle('active', item.dataset.id === eraId);
+                });
+                
+                let personalitiesHTML = era.personalities.map(p => `<div class="bg-gray-100 text-gray-800 text-sm font-medium px-3 py-1.5 rounded-full">${p}</div>`).join('');
+                let technologiesHTML = era.technologies.map(t => `<div class="bg-blue-100 text-blue-800 text-sm font-semibold px-3 py-1.5 rounded-full">${t}</div>`).join('');
+
+                contentDisplay.innerHTML = `
+                    <h2 class="text-3xl font-bold text-gray-800 mb-2">${era.title}</h2>
+                    <p class="text-gray-600 mb-6">${era.description}</p>
+                    <div class="mb-6">
+                        <h3 class="font-semibold text-lg mb-3 text-gray-700">Personalidades Notáveis</h3>
+                        <div class="flex flex-wrap gap-2">${personalitiesHTML}</div>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold text-lg mb-3 text-gray-700">Tecnologias e Conceitos Chave</h3>
+                        <div class="flex flex-wrap gap-2">${technologiesHTML}</div>
+                    </div>
+                `;
+            }
+            
+            function updateFutureContent(tabId) {
+                const content = data.future[tabId];
+                if (!content) return;
+
+                document.querySelectorAll('#future-tabs .tab').forEach(tab => {
+                    tab.classList.toggle('active', tab.dataset.tab === tabId);
+                });
+                
+                futureContent.innerHTML = `
+                    <div class="space-y-6">
+                        <div>
+                            <h4 class="font-bold text-xl text-gray-800">${content.title}</h4>
+                            <p class="text-gray-600 mt-2"><strong class="text-gray-700">Mercado:</strong> ${content.market}</p>
+                        </div>
+                        <div>
+                             <p class="text-gray-600"><strong class="text-gray-700">Linguagens em Foco:</strong> ${content.languages}</p>
+                        </div>
+                         <div>
+                             <p class="text-gray-600"><strong class="text-gray-700">Como se Preparar:</strong> ${content.prepare}</p>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            timelineContainer.addEventListener('click', (e) => {
+                const item = e.target.closest('.timeline-item');
+                if (item && item.dataset.id) {
+                    updateContent(item.dataset.id);
+                }
+            });
+
+            futureTabsContainer.addEventListener('click', (e) => {
+                const tab = e.target.closest('.tab');
+                if (tab && tab.dataset.tab) {
+                    updateFutureContent(tab.dataset.tab);
+                }
+            });
+
+            function renderChart() {
+                const ctx = document.getElementById('languagesChart').getContext('2d');
+                new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: ['1970', '1980', '1990', '2000', '2010', '2020'],
+                        datasets: [
+                            {
+                                label: 'C/C++',
+                                data: [15, 30, 40, 35, 20, 15],
+                                borderColor: '#e60000',
+                                backgroundColor: 'rgba(230, 0, 0, 0.1)',
+                                tension: 0.3,
+                                fill: true,
+                            },
+                            {
+                                label: 'Java',
+                                data: [0, 0, 5, 30, 25, 18],
+                                borderColor: '#f89820',
+                                backgroundColor: 'rgba(248, 152, 32, 0.1)',
+                                tension: 0.3,
+                                fill: true,
+                            },
+                            {
+                                label: 'Python',
+                                data: [0, 0, 2, 8, 15, 30],
+                                borderColor: '#306998',
+                                backgroundColor: 'rgba(48, 105, 152, 0.1)',
+                                tension: 0.3,
+                                fill: true,
+                            },
+                            {
+                                label: 'JavaScript',
+                                data: [0, 0, 1, 10, 28, 35],
+                                borderColor: '#f0db4f',
+                                backgroundColor: 'rgba(240, 219, 79, 0.1)',
+                                tension: 0.3,
+                                fill: true,
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                position: 'top',
+                            },
+                            tooltip: {
+                                mode: 'index',
+                                intersect: false,
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                title: {
+                                    display: true,
+                                    text: 'Popularidade Relativa (%)'
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+            renderTimeline();
+            renderChart();
+            updateContent(data.eras[0].id);
+            updateFutureContent('5');
+        });
+    </script>
+</body>
+</html>
